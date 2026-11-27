@@ -219,26 +219,28 @@ const skills = [
 const projects = [
   {
     number: "01",
-    id: "writofest",
-    name: "Writofest 2K26",
-    category: "FULL-STACK EVENT PLATFORM",
-    status: "Featured Project",
-    statusTone: "live",
-    previewType: "event",
+    id: "missing-person-identification",
+    name: "Missing Person Identification System",
+    category: "AI-POWERED COMPUTER VISION",
+    status: "Face Recognition",
+    statusTone: "progress",
+    previewType: "vision",
     description:
-      "An event registration website for Team ScriptInk, bringing creative campus activities together.",
+      "Processes CCTV footage to rank potential matches against missing-person references using facial similarity.",
     details:
-      "Built for Team ScriptInk to centralize campus event discovery and participant registration in a fast, approachable web experience backed by Express and MongoDB.",
+      "Uses OpenCV and Python to process CCTV video, RetinaFace to detect and extract faces, and ResNet50 to extract facial features for matching. Potential candidates are ranked by similarity score.",
     highlights: [
-      "Event discovery and registration experience for Team ScriptInk",
-      "Responsive React + Vite frontend with Express API integration",
-      "MongoDB storage for campus event and registration workflows",
+      "OpenCV and Python processing for CCTV video",
+      "RetinaFace face detection and extraction",
+      "ResNet50 facial feature extraction for matching",
+      "Ranked matching candidates with similarity scores",
     ],
-    architecture: "React + Vite Client → Express REST API → MongoDB",
-    tech: ["React", "Vite", "Express", "MongoDB"],
-    repositoryUrl: "https://github.com/Rakshitha-B21/writofest",
-    repositoryLabel: "GitHub Repo",
-    liveDemoUrl: "https://writofest.vercel.app/",
+    architecture:
+      "CCTV Video → OpenCV / Python → RetinaFace → ResNet50 Features → Ranked Matches",
+    tech: ["Python", "OpenCV", "RetinaFace", "ResNet50"],
+    repositoryUrl: null,
+    liveDemoUrl: null,
+    showExternalLinks: false,
   },
   {
     number: "02",
@@ -411,32 +413,52 @@ function StatIcon({ kind }) {
 }
 
 function ProjectPreview({ type, name }) {
-  if (type === "event") {
+  if (type === "vision") {
     return (
-      <div className="project-preview" aria-hidden="true">
+      <div className="project-preview vision-preview" aria-hidden="true">
         <div className="preview-window-bar">
-          <span />
-          <span />
-          <span />
-          <div className="preview-url">writofest.vercel.app</div>
+          <div className="preview-url">CCTV FRAME · FACE ANALYSIS</div>
         </div>
-        <div className="preview-canvas">
-          <div className="preview-pill">Team ScriptInk · 2K26</div>
-          <div className="preview-heading">{name}</div>
-          <div className="preview-bars">
-            <div className="preview-bar-item">
-              <span className="dot" />
-              <div>
-                <i />
-                <i className="short" />
-              </div>
+        <div className="preview-canvas vision-canvas">
+          <div className="vision-frame">
+            <span className="vision-frame-label">FRAME ANALYSIS</span>
+            <div className="vision-detection-box" />
+            <svg className="vision-face-art" viewBox="0 0 120 140" fill="none">
+              <path
+                className="vision-face-fill"
+                d="M60 26c-15 0-24 12-24 29 0 18 11 34 24 34s24-16 24-34c0-17-9-29-24-29Z"
+              />
+              <path
+                className="vision-face-lines"
+                d="M47 58h5m16 0h5M48 73c7 7 17 7 24 0"
+              />
+              <path
+                className="vision-face-lines"
+                d="M23 130c4-22 17-34 37-34s33 12 37 34"
+              />
+            </svg>
+            <span className="vision-detection-label">FACE DETECTED</span>
+          </div>
+          <div className="vision-match-panel">
+            <div className="vision-match-heading">
+              <span>RANKED MATCHES</span>
+              <span>SIMILARITY</span>
             </div>
-            <div className="preview-bar-item">
-              <span className="dot alt" />
-              <div>
-                <i />
-                <i className="short" />
-              </div>
+            <div className="vision-match-row is-top-match">
+              <span>01</span>
+              <i />
+            </div>
+            <div className="vision-match-row is-second-match">
+              <span>02</span>
+              <i />
+            </div>
+            <div className="vision-match-row is-third-match">
+              <span>03</span>
+              <i />
+            </div>
+            <div className="vision-model-tags">
+              <span>RetinaFace</span>
+              <span>ResNet50</span>
             </div>
           </div>
         </div>
@@ -1119,41 +1141,45 @@ function App() {
                         Inspect Architecture <span aria-hidden="true">→</span>
                       </button>
 
-                      {project.repositoryUrl ? (
-                        <a
-                          className="project-link project-link-secondary"
-                          href={project.repositoryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {project.repositoryLabel || "GitHub Repo"}
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <span
-                          className="project-link project-link-disabled"
-                          aria-disabled="true"
-                        >
-                          GitHub Repo · Coming Soon
-                        </span>
-                      )}
+                      {project.showExternalLinks !== false && (
+                        <>
+                          {project.repositoryUrl ? (
+                            <a
+                              className="project-link project-link-secondary"
+                              href={project.repositoryUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {project.repositoryLabel || "GitHub Repo"}
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          ) : (
+                            <span
+                              className="project-link project-link-disabled"
+                              aria-disabled="true"
+                            >
+                              GitHub Repo · Coming Soon
+                            </span>
+                          )}
 
-                      {project.liveDemoUrl ? (
-                        <a
-                          className="project-link project-link-primary"
-                          href={project.liveDemoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Live Demo <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <span
-                          className="project-link project-link-disabled"
-                          aria-disabled="true"
-                        >
-                          Live Demo · Coming Soon
-                        </span>
+                          {project.liveDemoUrl ? (
+                            <a
+                              className="project-link project-link-primary"
+                              href={project.liveDemoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Live Demo <span aria-hidden="true">↗</span>
+                            </a>
+                          ) : (
+                            <span
+                              className="project-link project-link-disabled"
+                              aria-disabled="true"
+                            >
+                              Live Demo · Coming Soon
+                            </span>
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
@@ -1555,37 +1581,39 @@ function App() {
                 ))}
               </div>
 
-              <div className="modal-actions">
-                {selectedProject.repositoryUrl ? (
-                  <a
-                    className="project-link project-link-secondary"
-                    href={selectedProject.repositoryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {selectedProject.repositoryLabel || "GitHub Repo"} ↗
-                  </a>
-                ) : (
-                  <span className="project-link project-link-disabled" aria-disabled="true">
-                    GitHub Repository · Coming Soon
-                  </span>
-                )}
+              {selectedProject.showExternalLinks !== false && (
+                <div className="modal-actions">
+                  {selectedProject.repositoryUrl ? (
+                    <a
+                      className="project-link project-link-secondary"
+                      href={selectedProject.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {selectedProject.repositoryLabel || "GitHub Repo"} ↗
+                    </a>
+                  ) : (
+                    <span className="project-link project-link-disabled" aria-disabled="true">
+                      GitHub Repository · Coming Soon
+                    </span>
+                  )}
 
-                {selectedProject.liveDemoUrl ? (
-                  <a
-                    className="project-link project-link-primary"
-                    href={selectedProject.liveDemoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Demo ↗
-                  </a>
-                ) : (
-                  <span className="project-link project-link-disabled" aria-disabled="true">
-                    Live Demo · Coming Soon
-                  </span>
-                )}
-              </div>
+                  {selectedProject.liveDemoUrl ? (
+                    <a
+                      className="project-link project-link-primary"
+                      href={selectedProject.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo ↗
+                    </a>
+                  ) : (
+                    <span className="project-link project-link-disabled" aria-disabled="true">
+                      Live Demo · Coming Soon
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         </div>

@@ -1258,56 +1258,6 @@ main section[id] {
   letter-spacing: -0.02em;
 }
 
-.preview-bars {
-  margin-top: 14px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.preview-bar-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
-  border-radius: 8px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-}
-
-.preview-bar-item .dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  flex-shrink: 0;
-}
-
-.preview-bar-item .dot.alt {
-  background: var(--warm-soft);
-  border-color: var(--warm-border);
-}
-
-.preview-bar-item div {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.preview-bar-item i {
-  display: block;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--border-strong);
-}
-
-.preview-bar-item i.short {
-  width: 65%;
-  opacity: 0.65;
-}
-
 .preview-chart {
   margin-top: 14px;
   height: 56px;
@@ -1327,6 +1277,159 @@ main section[id] {
   border-radius: 4px 4px 0 0;
   background: var(--accent);
   opacity: 0.85;
+}
+
+.vision-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.vision-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 180px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.vision-frame-label,
+.vision-detection-label {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.vision-frame-label {
+  top: 9px;
+  left: 9px;
+}
+
+.vision-face-art {
+  position: absolute;
+  inset: 12% 8% 2%;
+  width: 84%;
+  height: 86%;
+}
+
+.vision-face-fill {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.vision-face-lines {
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.vision-detection-box {
+  position: absolute;
+  z-index: 1;
+  top: 23%;
+  left: 50%;
+  width: 58%;
+  height: 63%;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: translateX(-50%);
+}
+
+.vision-detection-label {
+  right: 9px;
+  bottom: 9px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  color: var(--accent);
+}
+
+.vision-match-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.vision-match-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.035em;
+  color: var(--text-muted);
+}
+
+.vision-match-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.vision-match-row i {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.vision-match-row i::before {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  content: "";
+}
+
+.vision-match-row.is-top-match i::before {
+  width: 88%;
+}
+
+.vision-match-row.is-second-match i::before {
+  width: 68%;
+}
+
+.vision-match-row.is-third-match i::before {
+  width: 46%;
+}
+
+.vision-model-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.vision-model-tags span {
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
 }
 
 .project-body {
@@ -2367,8 +2470,17 @@ main section[id] {
     grid-column: span 2;
   }
 
-  .preview-bars {
-    grid-template-columns: 1fr;
+  .vision-canvas {
+    gap: 8px;
+  }
+
+  .vision-match-panel {
+    gap: 9px;
+    padding: 8px 7px;
+  }
+
+  .vision-match-heading {
+    flex-direction: column;
   }
 
   .contact-form,
