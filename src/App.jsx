@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SearchGame from "./SearchGame";
 import profileImg from "./assets/profile.png";
 
 const EMAIL_ADDRESS = "jeevanurakshabm@gmail.com";
@@ -251,7 +252,7 @@ const projects = [
     statusTone: "progress",
     previewType: "dashboard",
     description:
-      "An AI-focused project with a modern dashboard and intelligent insights.",
+      "A React dashboard for exploring AI-generated insights. The interface is in development.",
     details:
       "Currently in active development—focused on pairing an intuitive React + Vite interface with structured dashboard views and AI-driven insights.",
     highlights: [
@@ -552,9 +553,11 @@ function parsePlatformStats(platformId, raw) {
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    const saved = window.localStorage.getItem("portfolio-theme");
-    return saved === "dark" || saved === "light" ? saved : "light";
+    try {
+      return window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
   });
 
   const [activeChapterId, setActiveChapterId] = useState("dsa");
@@ -576,7 +579,11 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("portfolio-theme", theme);
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Keep the theme in memory when browser storage is unavailable.
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -757,7 +764,8 @@ function App() {
             onClick={() => setMobileMenuOpen(false)}
           >
             <span className="logo-mark">
-              RB<span className="logo-dot">.</span>
+              <img src="/favicon.svg" alt="" width="38" height="38" />
+              Rakshitha<span className="logo-dot">.</span>
             </span>
           </a>
 
@@ -801,7 +809,7 @@ function App() {
             </button>
 
             <a href="#contact" className="nav-button">
-              Contact <span aria-hidden="true">↗</span>
+              Let’s talk <span aria-hidden="true">↗</span>
             </a>
 
             <button
@@ -852,91 +860,41 @@ function App() {
         <section className="hero" id="home">
           <div className="container hero-grid">
             <div className="hero-content">
-              <div className="eyebrow-pill">
-                <span className="eyebrow-dot" aria-hidden="true" />
-                <span>COMPUTER SCIENCE STUDENT · WEB DEVELOPER</span>
-              </div>
-
-              <h1>
-                Hi, I&apos;m <span className="hero-name">Rakshitha B.</span>
-              </h1>
-
-              <h2 className="hero-subtitle">
-                Aspiring Software Engineer
-                <span className="dot-sep" aria-hidden="true" />
-                Backend &amp; Web
-                <span className="dot-sep" aria-hidden="true" />
-                AI/ML &amp; DSA
-              </h2>
-
-              <p className="hero-description">
-                I build web experiences, solve coding problems, and turn ideas
-                into projects. Always learning, always building.
-              </p>
-
+              <p className="intro"><span aria-hidden="true"/>Hi, I’m</p>
+              <h1>Rakshitha <em>B.</em></h1>
+              <p className="role-line">Aspiring software engineer</p>
+              <p className="bio">I’m a computer science student at SIT, Tumakuru. I build web apps, explore computer vision, and solve algorithm problems in C++.</p>
               <div className="hero-buttons">
                 <a className="button primary" href="#projects">
-                  Explore My Work <span className="arrow" aria-hidden="true">↗</span>
+                  View projects <span className="arrow" aria-hidden="true">↗</span>
                 </a>
-
-                <a className="button secondary" href="#contact">
-                  Let&apos;s Connect
-                </a>
+                <SearchGame />
               </div>
-
-              <div className="hero-metrics" aria-label="Quick highlights">
-                <div>
-                  <strong>500+</strong>
-                  <span>LeetCode solved</span>
-                </div>
-                <div>
-                  <strong>12+</strong>
-                  <span>Core technologies</span>
-                </div>
-                <div>
-                  <strong>02</strong>
-                  <span>Featured projects</span>
-                </div>
-              </div>
-            </div>
-
-            <aside className="hero-portrait" aria-label="Portrait of Rakshitha B.">
-              <div className="portrait-frame">
-                <img
-                  src={profileImg}
-                  alt="Portrait of Rakshitha B."
-                  className="portrait-img"
-                />
-              </div>
-              <div className="portrait-caption">
-                <strong>Rakshitha B.</strong>
-                <span>CS Undergraduate · SIT</span>
-              </div>
-              <span className="portrait-motto">BUILD · LEARN · REPEAT</span>
-            </aside>
-          </div>
-
-          <div className="container hero-socials">
-            <div className="social-block">
-              <span className="social-label">Profiles &amp; Coding Handles</span>
-              <div className="social-links">
-                {socialProfiles.map((profile) => (
-                  <a
-                    key={profile.name}
-                    href={profile.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-chip"
-                  >
+              <div className="handles">
+                {socialProfiles.map(profile => (
+                  <a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer"
+                    title={profile.name} aria-label={profile.name}>
                     <ProfileIcon kind={profile.kind} />
-                    <span>{profile.name}</span>
-                    <span className="chip-arrow" aria-hidden="true">
-                      ↗
-                    </span>
                   </a>
                 ))}
               </div>
             </div>
+            <aside className="hero-portrait">
+              <div className="orbit" aria-hidden="true" />
+              <div className="photo">
+                <img src={profileImg} alt="Rakshitha B." loading="eager" />
+              </div>
+              <div aria-hidden="true">
+                <span className="satellite code"><ProfileIcon kind="brackets" /></span>
+                <span className="satellite prompt">&gt;_</span>
+                <span className="star one">✦</span><span className="star two">✦</span>
+                <span className="star three">✧</span>
+              </div>
+              <a className="solve-tag" href="#coding">
+                <ProfileIcon kind="code" />
+                <span><strong>500+</strong>LeetCode problems</span>
+              </a>
+            </aside>
           </div>
         </section>
 
@@ -1103,8 +1061,7 @@ function App() {
                 </h2>
               </div>
               <p className="section-description">
-                Projects where I turn ideas into practical experiences. Click any
-                card to inspect features and architecture.
+                Explore how each project works, from the tools I use to the way data flows through the system.
               </p>
             </div>
 
@@ -1141,7 +1098,7 @@ function App() {
                         Inspect Architecture <span aria-hidden="true">→</span>
                       </button>
 
-                      {project.showExternalLinks !== false && (
+                      {(project.repositoryUrl || project.liveDemoUrl) && (
                         <>
                           {project.repositoryUrl ? (
                             <a
@@ -1503,7 +1460,8 @@ function App() {
         <div className="container footer-inner">
           <div className="footer-left">
             <span className="logo-mark">
-              RB<span className="logo-dot">.</span>
+              <img src="/favicon.svg" alt="" width="38" height="38" />
+              Rakshitha<span className="logo-dot">.</span>
             </span>
             <span className="footer-copy">
               © {new Date().getFullYear()} Rakshitha B. · Built with React
