@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SearchGame from "./SearchGame";
 import profileImg from "./assets/profile.png";
 
 const EMAIL_ADDRESS = "jeevanurakshabm@gmail.com";
@@ -58,30 +59,6 @@ const socialProfiles = [
   },
 ];
 
-const stats = [
-  {
-    value: "500",
-    suffix: "+",
-    label: "LeetCode Problems Solved",
-    detail: "Consistent algorithmic & DSA practice",
-    icon: "code",
-  },
-  {
-    value: "12",
-    suffix: "+",
-    label: "Technologies & Skills",
-    detail: "Languages, web stack, databases & CS core",
-    icon: "layers",
-  },
-  {
-    value: "02",
-    suffix: "",
-    label: "Featured Projects",
-    detail: "Full-stack & AI dashboard applications",
-    icon: "spark",
-  },
-];
-
 const journeyChapters = [
   {
     id: "dsa",
@@ -107,7 +84,7 @@ const journeyChapters = [
     title: "Exploring AI / ML & Dashboards",
     subtitle: "Turning data into intelligent user experiences",
     summary:
-      "Investigating how AI workflows pair with modern frontend dashboards to surface clear, actionable insights in projects like VaultSense AI.",
+      "I explore how computer vision can rank potential matches and how Flagora can explain unusual payment activity using evidence.",
     focusTags: ["Python", "AI", "React", "Dashboard"],
   },
   {
@@ -170,7 +147,7 @@ const skills = [
     short: "⚛",
     category: "Web & Backend",
     role: "Component UI Architecture",
-    domains: ["Web Dev", "Writofest 2K26", "VaultSense AI"],
+    domains: ["Web Dev", "Writofest 2K26", "Flagora", "DayPeak"],
   },
   {
     name: "Node.js",
@@ -238,31 +215,73 @@ const projects = [
     architecture:
       "CCTV Video → OpenCV / Python → RetinaFace → ResNet50 Features → Ranked Matches",
     tech: ["Python", "OpenCV", "RetinaFace", "ResNet50"],
-    repositoryUrl: null,
     liveDemoUrl: null,
-    showExternalLinks: false,
   },
   {
     number: "02",
-    id: "vaultsense-ai",
-    name: "VaultSense AI",
-    category: "AI + MODERN DASHBOARD",
-    status: "In Progress",
-    statusTone: "progress",
-    previewType: "dashboard",
+    id: "flagora",
+    name: "Flagora",
+    category: "EXPLAINABLE FINTECH",
+    status: "Interactive demo",
+    statusTone: "live",
+    previewType: "payments",
     description:
-      "An AI-focused project with a modern dashboard and intelligent insights.",
+      "Simulate a payment, see why it looks unusual, and follow a report from customer to investigator. All transactions use synthetic data.",
     details:
-      "Currently in active development—focused on pairing an intuitive React + Vite interface with structured dashboard views and AI-driven insights.",
+      "Flagora explains what triggered a payment alert. Customers can ask follow-up questions and report a transaction for review. Investigators can then examine the evidence behind each case.",
     highlights: [
-      "Clean dashboard architecture designed for clarity and quick scanning",
-      "Intelligent insights workflow tailored for modern web presentation",
-      "Modular React + Vite setup under active iteration",
+      "Simulate different payment scenarios without moving real money",
+      "Generate explanations from verified facts, with a template fallback",
+      "Track customer reports through the investigation process",
     ],
-    architecture: "React + Vite Dashboard → AI Insights Layer",
-    tech: ["React", "Vite", "AI", "Dashboard"],
-    repositoryUrl: null,
-    liveDemoUrl: null,
+    architecture: "React simulator → FastAPI → Payment checks → Evidence and explanations → Case review",
+    tech: ["React", "Python", "FastAPI", "Supabase", "Gemini"],
+    liveDemoUrl: "https://flagora-pxdf.onrender.com",
+  },
+  {
+    number: "03",
+    id: "daypeak",
+    name: "DayPeak",
+    category: "PERSONAL PRODUCTIVITY",
+    status: "Interactive demo",
+    statusTone: "live",
+    previewType: "planner",
+    description:
+      "Have 15 minutes between classes? DayPeak suggests tasks that fit your time, then starts a focus session when you’re ready.",
+    details:
+      "DayPeak combines a drag-and-drop task board, a date-ordered agenda and a focus timer. Quick picks use task estimates to find work that fits a short break. Visitors can explore a demo board without creating an account.",
+    highlights: [
+      "Organize tasks by deadline, priority and category",
+      "Choose a focus session with rain, waves or mountain breeze",
+      "Review unfinished work at the end of the day and reschedule selected tasks",
+    ],
+    architecture: "React board → Vinext server → Drizzle ORM → Cloudflare D1",
+    tech: ["React", "TypeScript", "Vinext", "Drizzle", "Cloudflare D1"],
+    liveDemoUrl: "https://daypeak.daypeak-app.workers.dev",
+  },
+];
+
+const stats = [
+  {
+    value: "500",
+    suffix: "+",
+    label: "LeetCode Problems Solved",
+    detail: "Consistent algorithmic & DSA practice",
+    icon: "code",
+  },
+  {
+    value: "12",
+    suffix: "+",
+    label: "Technologies & Skills",
+    detail: "Languages, web stack, databases & CS core",
+    icon: "layers",
+  },
+  {
+    value: String(projects.length).padStart(2, "0"),
+    suffix: "",
+    label: "Featured Projects",
+    detail: "Computer vision, payments and productivity",
+    icon: "spark",
   },
 ];
 
@@ -412,6 +431,16 @@ function StatIcon({ kind }) {
   );
 }
 
+function ProjectLinks({ project }) {
+  if (!project.liveDemoUrl) return null;
+  return (
+    <a className="project-link project-link-primary" href={project.liveDemoUrl}
+      aria-label={`Live demo of ${project.name}`} target="_blank" rel="noopener noreferrer">
+      Live Demo <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 function ProjectPreview({ type, name }) {
   if (type === "vision") {
     return (
@@ -466,25 +495,30 @@ function ProjectPreview({ type, name }) {
     );
   }
 
+  const planner = type === "planner";
   return (
     <div className="project-preview" aria-hidden="true">
       <div className="preview-window-bar">
-        <span />
-        <span />
-        <span />
-        <div className="preview-url">vaultsense-ai · preview</div>
+        <div className="preview-url">{name} · {planner ? "Focus session" : "Payment simulator"}</div>
       </div>
       <div className="preview-canvas">
-        <div className="preview-pill">AI Insights Engine</div>
-        <div className="preview-heading">{name}</div>
-        <div className="preview-chart">
-          <span style={{ height: "42%" }} />
-          <span style={{ height: "68%" }} />
-          <span style={{ height: "54%" }} />
-          <span style={{ height: "86%" }} />
-          <span style={{ height: "72%" }} />
-          <span style={{ height: "94%" }} />
-        </div>
+        <div className="preview-pill">{planner ? "Deep focus" : "Synthetic transaction"}</div>
+        <div className="preview-heading">{planner ? "Review notes" : "Payment flagged"}</div>
+        {planner ? (
+          <div className="focus-preview">
+            <strong>15:00</strong>
+            <span>Soft rain</span>
+          </div>
+        ) : (
+          <div className="payment-preview">
+            <span>Payment history · Example</span>
+            <div className="preview-chart">
+              {[32, 48, 39, 30, 44, 98].map(height => (
+                <span key={height} style={{ height: height + "%" }} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -552,9 +586,11 @@ function parsePlatformStats(platformId, raw) {
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    const saved = window.localStorage.getItem("portfolio-theme");
-    return saved === "dark" || saved === "light" ? saved : "light";
+    try {
+      return window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
   });
 
   const [activeChapterId, setActiveChapterId] = useState("dsa");
@@ -576,7 +612,11 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("portfolio-theme", theme);
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Keep the theme in memory when browser storage is unavailable.
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -757,7 +797,8 @@ function App() {
             onClick={() => setMobileMenuOpen(false)}
           >
             <span className="logo-mark">
-              RB<span className="logo-dot">.</span>
+              <img src="/favicon.svg" alt="" width="38" height="38" />
+              Rakshitha<span className="logo-dot">.</span>
             </span>
           </a>
 
@@ -801,7 +842,7 @@ function App() {
             </button>
 
             <a href="#contact" className="nav-button">
-              Contact <span aria-hidden="true">↗</span>
+              Let’s talk <span aria-hidden="true">↗</span>
             </a>
 
             <button
@@ -852,91 +893,41 @@ function App() {
         <section className="hero" id="home">
           <div className="container hero-grid">
             <div className="hero-content">
-              <div className="eyebrow-pill">
-                <span className="eyebrow-dot" aria-hidden="true" />
-                <span>COMPUTER SCIENCE STUDENT · WEB DEVELOPER</span>
-              </div>
-
-              <h1>
-                Hi, I&apos;m <span className="hero-name">Rakshitha B.</span>
-              </h1>
-
-              <h2 className="hero-subtitle">
-                Aspiring Software Engineer
-                <span className="dot-sep" aria-hidden="true" />
-                Backend &amp; Web
-                <span className="dot-sep" aria-hidden="true" />
-                AI/ML &amp; DSA
-              </h2>
-
-              <p className="hero-description">
-                I build web experiences, solve coding problems, and turn ideas
-                into projects. Always learning, always building.
-              </p>
-
+              <p className="intro"><span aria-hidden="true"/>Hi, I’m</p>
+              <h1>Rakshitha <em>B.</em></h1>
+              <p className="role-line">Aspiring software engineer</p>
+              <p className="bio">I’m a computer science student at SIT, Tumakuru. I build web apps, explore computer vision, and solve algorithm problems in C++.</p>
               <div className="hero-buttons">
                 <a className="button primary" href="#projects">
-                  Explore My Work <span className="arrow" aria-hidden="true">↗</span>
+                  View projects <span className="arrow" aria-hidden="true">↗</span>
                 </a>
-
-                <a className="button secondary" href="#contact">
-                  Let&apos;s Connect
-                </a>
+                <SearchGame />
               </div>
-
-              <div className="hero-metrics" aria-label="Quick highlights">
-                <div>
-                  <strong>500+</strong>
-                  <span>LeetCode solved</span>
-                </div>
-                <div>
-                  <strong>12+</strong>
-                  <span>Core technologies</span>
-                </div>
-                <div>
-                  <strong>02</strong>
-                  <span>Featured projects</span>
-                </div>
-              </div>
-            </div>
-
-            <aside className="hero-portrait" aria-label="Portrait of Rakshitha B.">
-              <div className="portrait-frame">
-                <img
-                  src={profileImg}
-                  alt="Portrait of Rakshitha B."
-                  className="portrait-img"
-                />
-              </div>
-              <div className="portrait-caption">
-                <strong>Rakshitha B.</strong>
-                <span>CS Undergraduate · SIT</span>
-              </div>
-              <span className="portrait-motto">BUILD · LEARN · REPEAT</span>
-            </aside>
-          </div>
-
-          <div className="container hero-socials">
-            <div className="social-block">
-              <span className="social-label">Profiles &amp; Coding Handles</span>
-              <div className="social-links">
-                {socialProfiles.map((profile) => (
-                  <a
-                    key={profile.name}
-                    href={profile.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-chip"
-                  >
+              <div className="handles">
+                {socialProfiles.map(profile => (
+                  <a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer"
+                    title={profile.name} aria-label={profile.name}>
                     <ProfileIcon kind={profile.kind} />
-                    <span>{profile.name}</span>
-                    <span className="chip-arrow" aria-hidden="true">
-                      ↗
-                    </span>
                   </a>
                 ))}
               </div>
             </div>
+            <aside className="hero-portrait">
+              <div className="orbit" aria-hidden="true" />
+              <div className="photo">
+                <img src={profileImg} alt="Rakshitha B." loading="eager" />
+              </div>
+              <div aria-hidden="true">
+                <span className="satellite code"><ProfileIcon kind="brackets" /></span>
+                <span className="satellite prompt">&gt;_</span>
+                <span className="star one">✦</span><span className="star two">✦</span>
+                <span className="star three">✧</span>
+              </div>
+              <a className="solve-tag" href="#coding">
+                <ProfileIcon kind="code" />
+                <span><strong>500+</strong>LeetCode problems</span>
+              </a>
+            </aside>
           </div>
         </section>
 
@@ -1103,8 +1094,7 @@ function App() {
                 </h2>
               </div>
               <p className="section-description">
-                Projects where I turn ideas into practical experiences. Click any
-                card to inspect features and architecture.
+                Explore how each project works, from the tools I use to the way data flows through the system.
               </p>
             </div>
 
@@ -1115,7 +1105,7 @@ function App() {
 
                   <div className="project-body">
                     <div className="project-top">
-                      <span className="project-index">{project.number} / 02</span>
+                      <span className="project-index">{project.number} / {String(projects.length).padStart(2, "0")}</span>
                       <span className={`project-status status-${project.statusTone}`}>
                         <span className="status-dot" aria-hidden="true" />
                         {project.status}
@@ -1141,46 +1131,7 @@ function App() {
                         Inspect Architecture <span aria-hidden="true">→</span>
                       </button>
 
-                      {project.showExternalLinks !== false && (
-                        <>
-                          {project.repositoryUrl ? (
-                            <a
-                              className="project-link project-link-secondary"
-                              href={project.repositoryUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {project.repositoryLabel || "GitHub Repo"}
-                              <span aria-hidden="true">↗</span>
-                            </a>
-                          ) : (
-                            <span
-                              className="project-link project-link-disabled"
-                              aria-disabled="true"
-                            >
-                              GitHub Repo · Coming Soon
-                            </span>
-                          )}
-
-                          {project.liveDemoUrl ? (
-                            <a
-                              className="project-link project-link-primary"
-                              href={project.liveDemoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              Live Demo <span aria-hidden="true">↗</span>
-                            </a>
-                          ) : (
-                            <span
-                              className="project-link project-link-disabled"
-                              aria-disabled="true"
-                            >
-                              Live Demo · Coming Soon
-                            </span>
-                          )}
-                        </>
-                      )}
+                      <ProjectLinks project={project} />
                     </div>
                   </div>
                 </article>
@@ -1503,7 +1454,8 @@ function App() {
         <div className="container footer-inner">
           <div className="footer-left">
             <span className="logo-mark">
-              RB<span className="logo-dot">.</span>
+              <img src="/favicon.svg" alt="" width="38" height="38" />
+              Rakshitha<span className="logo-dot">.</span>
             </span>
             <span className="footer-copy">
               © {new Date().getFullYear()} Rakshitha B. · Built with React
@@ -1581,37 +1533,9 @@ function App() {
                 ))}
               </div>
 
-              {selectedProject.showExternalLinks !== false && (
+              {selectedProject.liveDemoUrl && (
                 <div className="modal-actions">
-                  {selectedProject.repositoryUrl ? (
-                    <a
-                      className="project-link project-link-secondary"
-                      href={selectedProject.repositoryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {selectedProject.repositoryLabel || "GitHub Repo"} ↗
-                    </a>
-                  ) : (
-                    <span className="project-link project-link-disabled" aria-disabled="true">
-                      GitHub Repository · Coming Soon
-                    </span>
-                  )}
-
-                  {selectedProject.liveDemoUrl ? (
-                    <a
-                      className="project-link project-link-primary"
-                      href={selectedProject.liveDemoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Demo ↗
-                    </a>
-                  ) : (
-                    <span className="project-link project-link-disabled" aria-disabled="true">
-                      Live Demo · Coming Soon
-                    </span>
-                  )}
+                  <ProjectLinks project={selectedProject} />
                 </div>
               )}
             </div>
