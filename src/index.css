@@ -2365,3 +2365,27 @@ main section[id] {
     transform: none !important;
   }
 }
+
+.payment-preview, .focus-preview {
+  margin-top: 18px;
+  font: 500 12px var(--font-mono);
+  color: var(--text-secondary);
+}
+.payment-preview .preview-chart span:last-child { background: #ed9150; }
+.focus-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+.focus-preview strong {
+  font-size: 30px;
+  color: var(--violet);
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
