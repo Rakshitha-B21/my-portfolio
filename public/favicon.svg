@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0F5C4D" />
-  <rect x="3" y="3" width="58" height="58" rx="13" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+  <rect width="64" height="64" rx="16" fill="#322443" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="#CBB0F4" stroke-opacity=".38" />
   <text
-    x="50%"
-    y="54%"
+    x="32"
+    y="33"
     text-anchor="middle"
     dominant-baseline="middle"
-    fill="#F6F5F0"
-    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
-    font-weight="800"
+    fill="#F6F2FA"
+    font-family="Plus Jakarta Sans, system-ui, -apple-system, 'Segoe UI', sans-serif"
     font-size="25"
+    font-weight="800"
     letter-spacing="-1.5"
-  >RB<tspan fill="#E08667">.</tspan></text>
+  >RB</text>
+  <path d="M22 48h17" stroke="#CBB0F4" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="45" cy="48" r="1.5" fill="#CBB0F4" />
 </svg>
